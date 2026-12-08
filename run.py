@@ -73,6 +73,11 @@ def wilson(k, n, z=1.96):
 
 
 def main():
+    # Windowsのコンソール（cp932）でも表示で落ちないようにする
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except Exception:
+        pass
     ap = argparse.ArgumentParser(description="シャドバWB風 AI対戦シミュレーター")
     ap.add_argument("--agents", nargs="+", default=ALL_AGENTS, help=f"使うAI（{', '.join(ALL_AGENTS)}）")
     ap.add_argument("--deck-a", default="midrange")
@@ -188,14 +193,14 @@ def main():
         lines += ["## AI別の総合勝率", "", "| AI | 勝率 | 95%信頼区間 | 試合数 |", "|---|---|---|---|"]
         for name, (k, n) in sorted(overall.items(), key=lambda kv: -kv[1][0] / max(1, kv[1][1])):
             lo, hi = wilson(k, n)
-            lines.append(f"| {name} | {k / n:.1%} | {lo:.1%}〜{hi:.1%} | {n} |")
+            lines.append(f"| {name} | {k / n:.1%} | {lo:.1%} - {hi:.1%} | {n} |")
         lines.append("")
     lines += ["## 組み合わせ別（A側の勝率）", "",
               "| A（AI / デッキ） | B（AI / デッキ） | A勝率 | 95%信頼区間 | A先攻時 | A後攻時 | 平均ターン |",
               "|---|---|---|---|---|---|---|"]
     for (a, da, b, db), x in sorted(agg.items()):
         lo, hi = wilson(x["a"], x["n"])
-        lines.append(f"| {a} / {da} | {b} / {db} | {x['a'] / x['n']:.1%} | {lo:.1%}〜{hi:.1%} | "
+        lines.append(f"| {a} / {da} | {b} / {db} | {x['a'] / x['n']:.1%} | {lo:.1%} - {hi:.1%} | "
                      f"{x['a_first_w'] / max(1, x['a_first_n']):.1%} | {x['a_second_w'] / max(1, x['a_second_n']):.1%} | "
                      f"{x['turns'] / x['n']:.1f} |")
     md = "\n".join(lines) + "\n"
