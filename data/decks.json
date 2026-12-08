@@ -1,0 +1,20 @@
+{
+  "aggro": {
+    "name": "アグロ（架空）",
+    "cards": {"squire": 3, "scout": 3, "spark": 2, "raider": 3, "swordsman": 3, "fairy_caller": 3,
+              "berserker": 3, "archer": 3, "fireball": 3, "charger": 3, "captain": 3, "wyvern": 3,
+              "warlord": 3, "insight": 2}
+  },
+  "midrange": {
+    "name": "ミッドレンジ（架空）",
+    "cards": {"squire": 3, "spark": 3, "swordsman": 3, "shield_guard": 2, "archer": 3, "knight": 3,
+              "blood_bat": 2, "sage": 3, "captain": 2, "general": 3, "wyvern": 3, "judgement": 2,
+              "dragon": 3, "archmage": 2, "insight": 3}
+  },
+  "control": {
+    "name": "コントロール（架空）",
+    "cards": {"spark": 3, "shield_guard": 3, "insight": 3, "assassin": 3, "archer": 3, "fireball": 2,
+              "golem": 3, "flame_wave": 3, "sage": 3, "healer": 3, "judgement": 3, "archmage": 3,
+              "titan": 3, "doom": 2}
+  }
+}

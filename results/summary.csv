@@ -1,0 +1,11 @@
+﻿agent_a,deck_a,agent_b,deck_b,games,a_win_rate,ci95_low,ci95_high,draws,a_win_rate_first,a_win_rate_second,avg_turns
+greedy_aggro,midrange,greedy_balanced,midrange,2000,0.453,0.4313,0.4749,0,0.669,0.237,17.05
+greedy_aggro,midrange,greedy_control,midrange,2000,0.465,0.4432,0.4869,0,0.715,0.215,18.86
+greedy_balanced,midrange,greedy_control,midrange,2000,0.4995,0.4776,0.5214,0,0.746,0.253,19.58
+rule_aggro,midrange,greedy_aggro,midrange,2000,0.459,0.4373,0.4809,0,0.617,0.301,15.72
+rule_aggro,midrange,greedy_balanced,midrange,2000,0.3825,0.3614,0.404,0,0.542,0.223,16.86
+rule_aggro,midrange,greedy_control,midrange,2000,0.3655,0.3447,0.3868,0,0.54,0.191,18.12
+rule_aggro,midrange,rule_control,midrange,2000,0.428,0.4065,0.4498,0,0.546,0.31,18.3
+rule_control,midrange,greedy_aggro,midrange,2000,0.485,0.4631,0.5069,0,0.672,0.298,18.94
+rule_control,midrange,greedy_balanced,midrange,2000,0.4165,0.3951,0.4382,0,0.61,0.223,19.54
+rule_control,midrange,greedy_control,midrange,2000,0.4045,0.3832,0.4262,0,0.591,0.218,20.72
